@@ -4,19 +4,8 @@
  * Supports real device connection and simulated sensor mode
  */
 
+import { BleManager, Device, Characteristic, State } from 'react-native-ble-plx';
 import { Platform } from 'react-native';
-
-// BLE imports - only available on native platforms
-let BleManager: any = null;
-let State: any = { PoweredOn: 'PoweredOn' };
-if (Platform.OS !== 'web') {
-  const blePlx = require('react-native-ble-plx');
-  BleManager = blePlx.BleManager;
-  State = blePlx.State;
-}
-
-type Device = any;
-type Characteristic = any;
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Custom GATT Service and Characteristic UUIDs
@@ -69,7 +58,7 @@ const MAX_RECONNECT_ATTEMPTS = 5;
 const SCAN_TIMEOUT_MS = 15000;
 
 class BLEService {
-  private manager: any = null;
+  private manager: BleManager | null = null;
   private state: BLEServiceState = {
     connectionState: 'disconnected',
     connectedDevice: null,
@@ -89,11 +78,8 @@ class BLEService {
     // Manager is created lazily to avoid issues during module import
   }
 
-  private getManager(): any {
+  private getManager(): BleManager {
     if (!this.manager) {
-      if (Platform.OS === 'web' || !BleManager) {
-        throw new Error('BLE is not available on web. Use simulation mode.');
-      }
       this.manager = new BleManager();
     }
     return this.manager;
