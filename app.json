@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "HydraTrack",
+    "slug": "hydra-track",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0e1a"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hydratrack.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "HydraTrack uses your location to get local temperature and humidity for accurate hydration calculations.",
+        "NSBluetoothAlwaysUsageDescription": "HydraTrack uses Bluetooth to connect to your hydration sensor armband.",
+        "NSBluetoothPeripheralUsageDescription": "HydraTrack uses Bluetooth to connect to your hydration sensor armband."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0e1a"
+      },
+      "package": "com.hydratrack.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "BLUETOOTH_ADVERTISE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "HydraTrack uses your location to get local weather for hydration calculations."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "sounds": []
+        }
+      ]
+    ]
+  }
+}
