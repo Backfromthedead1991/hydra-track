@@ -1,6 +1,11 @@
-import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { getLastLogTime, getSettings } from './storage';
+
+// Only import notifications on native platforms
+let Notifications: any = null;
+if (Platform.OS !== 'web') {
+  Notifications = require('expo-notifications');
+}
 
 /**
  * Notification service for hydration reminders
@@ -10,16 +15,19 @@ import { getLastLogTime, getSettings } from './storage';
  * - Respects quiet hours (sleep time)
  */
 
-// Configure notification handler
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
-});
+// Configure notification handler (native only)
+if (Notifications) {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowAlert: true,
+      shouldPlaySound: true,
+      shouldSetBadge: false,
+    }),
+  });
+}
 
 export async function registerForNotifications(): Promise<boolean> {
+  if (!Notifications) return false;
   try {
     const { status: existingStatus } = await Notifications.getPermissionsAsync();
     let finalStatus = existingStatus;
@@ -51,6 +59,7 @@ export async function registerForNotifications(): Promise<boolean> {
 }
 
 export async function scheduleHydrationReminder(): Promise<void> {
+  if (!Notifications) return;
   const settings = await getSettings();
   if (!settings.reminderEnabled) return;
 
@@ -75,6 +84,7 @@ export async function scheduleHydrationReminder(): Promise<void> {
 }
 
 export async function checkAndNudge(): Promise<void> {
+  if (!Notifications) return;
   const settings = await getSettings();
   if (!settings.reminderEnabled) return;
 
@@ -102,10 +112,12 @@ export async function checkAndNudge(): Promise<void> {
 }
 
 export async function cancelAllReminders(): Promise<void> {
+  if (!Notifications) return;
   await Notifications.cancelAllScheduledNotificationsAsync();
 }
 
 export async function sendTestNotification(): Promise<void> {
+  if (!Notifications) return;
   await Notifications.scheduleNotificationAsync({
     content: {
       title: '💧 HydraTrack Test',
